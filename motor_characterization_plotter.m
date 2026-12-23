@@ -3,6 +3,11 @@
 % ------------------------------------------------------------------------
 % MOTOR CHARACTERIZATION PLOTTER
 %
+%   1. use getData() to read the servo_stats.csv output of tview into table
+%   2. call any of the functions to plot different quantities
+%
+%
+% ------------------------------------------------------------------------
 % important functions:
 %
 %   getData(filepath)
@@ -18,6 +23,15 @@
 %       -> takes n amount of tables and extracts the torque, q-axis
 %       current, etc data for the point closest to time = 10s and prints 
 %       their values in the command window
+%   powerTorque(table1, table2, ....tablen)
+%       -> creates, graphs, and returns a quadratic fit for power vs torque
+%       data from multiple trials
+%   currentTorqueCompare(table1, table2)
+%       -> plots torque-normalized current vs. time for two tables
+%   heatingRate(table1, table2)
+%       -> plots temperature vs time of 2 tables and creates a linear fit 
+%       to estimate heating rate 
+%
 % ------------------------------------------------------------------------
 % ------------------------------------------------------------------------
 % ------------------------------------------------------------------------
@@ -28,7 +42,7 @@ folder1 = 'example\folder';
 folder2 = 'example\folder2'; 
 
 
-% read in cleaned, zeroed data
+% create cleaned, zeroed data tables
 test = getdata([folder1 'test1_1']); test2 = getdata([folder1 'test2_1']);
 a12 = getdata([folder1 '0.12Nm']);
 a18 = getdata([folder1 '0.18Nm']);
@@ -251,7 +265,7 @@ function [] = getVals(varargin)
 end
 
 
-function [quadratic_fit] = inCurrentToTorque(varargin)
+function [quadratic_fit] = powerTorque(varargin)
     eta = 0.9;
     n = length(varargin);
 
@@ -363,6 +377,11 @@ function [] = currentTorqueCompare(bd,pg)
     fontsize(gcf, 14, 'points');
     legend(FontSize=10);
 
+end
+
+
+function [] = heatingRate(bd,pg)
+    
     % Specify fitting range
     x_min = 5;
     x_max = 10;
